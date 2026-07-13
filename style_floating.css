@@ -1,0 +1,333 @@
+/* ANTIGRAVITY - STRICT MEDICAL OVERLAY UI */
+
+/* 1. DOCTOR VIEW (MAIN CANVAS) */
+.video-interface-fullscreen {
+    position: relative;
+    width: 100%;
+    height: 92vh;
+    /* Use most of the screen */
+    background: #f0f4f8;
+    /* Soft Medical Blue-Gray (No Black Spaces) */
+    overflow: hidden;
+    border-radius: 0;
+    /* Clean edges */
+    box-shadow: none;
+}
+
+/* Background Layer: FULL IMMERSIVE DOCTOR */
+.doctor-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f4f8;
+    /* Match container */
+}
+
+.doctor-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* COMPLETE VIEW - NO ZOOM */
+    object-position: center bottom;
+}
+
+.live-tag {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: #ff6b6b;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    z-index: 20;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.session-timer {
+    position: absolute;
+    top: 25px;
+    left: 85px;
+    background: rgba(45, 55, 72, 0.85);
+    /* Professional dark slate */
+    color: white;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(4px);
+    transition: opacity 0.3s ease;
+}
+
+/* 2. OVERLAYS (FLOATING ONLY, SMALL & CLEAN) */
+
+/* Shared Overlay Styles */
+.floating-box {
+    position: absolute;
+    z-index: 10;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    /* Semi-transparent White */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(160, 174, 192, 0.3);
+    /* Thin border */
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 50, 100, 0.05);
+    /* Subtle shadow */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* CAPTION BOX: LEFT-CENTER, SMALL, TEXT ONLY */
+.box-left {
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* Centered Vertically */
+    width: 280px;
+    /* Small fixed width */
+    max-height: 350px;
+}
+
+/* PATIENT FACE BOX: RIGHT-BOTTOM, FIXED SIZE */
+.box-right {
+    right: 25px;
+    bottom: 25px;
+    width: 240px;
+    /* Fixed, minimal size */
+    padding: 8px;
+    /* Minimal padding */
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* Headers - Minimal */
+.box-header {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: #5a6b7c;
+    /* Muted medical gray */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.box-header i {
+    color: #4299e1;
+}
+
+/* Medical Blue Icon */
+
+/* Captions Text Area */
+.captions-content {
+    overflow-y: auto;
+    padding-right: 4px;
+    max-height: 250px;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e0 transparent;
+}
+
+.captions-content p {
+    background: transparent;
+    /* Clean text only */
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    color: #2d3748;
+    line-height: 1.4;
+}
+
+.captions-content p strong {
+    color: #2c5282;
+    /* Dark Blue for name */
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+.placeholder-text {
+    color: #a0aec0;
+    font-style: italic;
+    text-align: center;
+    padding: 20px 0;
+    border: none;
+}
+
+/* PATIENT VIDEO - PRESERVE ASPECT */
+.patient-video-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid #e2e8f0;
+}
+
+#local-video,
+#output_canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.patient-label {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    font-size: 0.65rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* PATIENT INDICATORS - THIN LINES */
+.analytics-box {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-label {
+    width: 50px;
+    font-size: 0.65rem;
+    color: #718096;
+    text-transform: uppercase;
+}
+
+.stat-track {
+    flex: 1;
+    height: 3px;
+    /* Thin line */
+    background: #edf2f7;
+    border-radius: 1.5px;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: #48bb78;
+    /* Green Stability */
+    transition: width 0.3s ease;
+}
+
+.stat-fill.attention {
+    background: #4299e1;
+    /* Blue Attention */
+}
+
+/* STATUS - TOP CENTER & VERY SMALL */
+.status-floating {
+    position: absolute;
+    top: 15px;
+    /* Moved to Top */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.8);
+    color: #4a5568;
+    padding: 4px 12px;
+    /* Very small padding */
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.65rem;
+    /* Very small font */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.controls-floating {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 15px;
+}
+
+.ctrl-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: #4a5568;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.ctrl-btn:hover {
+    transform: translateY(-2px);
+    background: #f7fafc;
+    color: #3182ce;
+}
+
+.btn-end {
+    background: #fc8181;
+    color: white;
+    border-color: #fc8181;
+}
+
+.btn-end:hover {
+    background: #f56565;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .doctor-background img {
+        object-fit: cover;
+    }
+
+    .box-left {
+        left: 10px;
+        width: 180px;
+        font-size: 0.8rem;
+    }
+
+    .box-right {
+        right: 10px;
+        width: 160px;
+        bottom: 90px;
+        /* Above controls on mobile */
+    }
+
+    .controls-floating {
+        bottom: 15px;
+    }
+}

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Virtual Psychiatrist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style_floating.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- MediaPipe Face Mesh -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Background Overlay -->
+    <div class="background-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="solid-header">
+        <div class="logo-container" onclick="showPage('landing-page')" style="cursor: pointer;">
+            <div class="logo-main">
+                <i class="fa-solid fa-brain"></i> VIRTUAL PSYCHIATRIST
+            </div>
+            <div class="logo-slogan">AI-powered mental care</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showPage('landing-page')">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page 1: Landing Page -->
+    <section id="landing-page" class="page active">
+        <div class="hero">
+            <div class="hero-left">
+                <div class="motivational-text">
+                    <h1>Your Mental Health <br><span>Our Priority</span></h1>
+                    <p>Experience the future of mental healthcare with the world's first advanced AI Psychiatrist.
+                        Available 24/7, private, and secure.</p>
+                </div>
+
+                <div class="info-boxes">
+                    <div class="info-box glass">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>Safe & Secure</h3>
+                    </div>
+                    <div class="info-box glass">
+                        <i class="fa-solid fa-clock"></i>
+                        <h3>24/7 Availability</h3>
+                    </div>
+                    <div class="info-box glass">
+                        <i class="fa-solid fa-robot"></i>
+                        <h3>AI Powered</h3>
+                    </div>
+                    <div class="info-box glass">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>Support for All</h3>
+                    </div>
+                </div>
+
+                <button class="main-btn" id="btn-choose-doctor">CHOOSE DOCTOR</button>
+            </div>
+
+            <div class="hero-right">
+                <div class="doctor-container">
+                    <img src="assets/landing_doctor.png" alt="AI Doctor" class="hero-doctor-img">
+                    <!-- Floating 3D Icons -->
+                    <div class="float-icon i1 glass"><i class="fa-solid fa-user-doctor"></i> AI Therapist</div>
+                    <div class="float-icon i2 glass"><i class="fa-solid fa-lock"></i> Private</div>
+                    <div class="float-icon i3 glass"><i class="fa-solid fa-bolt"></i> Smart Analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="about" class="section glass">
+            <h2>About Our AI</h2>
+            <p>We utilize the advanced <strong>Psyche-GPT 4.0</strong> model, specifically fine-tuned for cognitive
+                behavioral therapy and emotional support. It provides a safe, judgment-free space for everyone.</p>
+        </div>
+
+        <div id="services" class="section glass">
+            <h2>Our Services</h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Consultation</span>
+                </div>
+                <div class="service-item">
+                    <i class="fa-solid fa-stethoscope"></i>
+                    <span>Diagnosis</span>
+                </div>
+                <div class="service-item">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Suggestions</span>
+                </div>
+                <div class="service-item">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <span>Mental Health Tips</span>
+                </div>
+            </div>
+        </div>
+
+        <footer id="contact" class="footer solid-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-list emails">
+                        <li><a href="mailto:f25608010@nutech.edu.pk"><i class="fa-solid fa-envelope"></i> Rana Ali
+                                Raza</a></li>
+                        <li><a href="mailto:f25608047@nutech.edu.pk"><i class="fa-solid fa-envelope"></i> Muhammad
+                                Affan</a></li>
+                        <li><a href="mailto:f25608011@nutech.edu.pk"><i class="fa-solid fa-envelope"></i> Ishmal
+                                Malik</a></li>
+                        <li><a href="mailto:f25608019@nutech.edu.pk"><i class="fa-solid fa-envelope"></i> Mujeeb
+                                Ahmad</a></li>
+                        <li><a href="mailto:f25608020@nutech.edu.pk"><i class="fa-solid fa-envelope"></i> Sawaira
+                                Nadeem</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section mission-section">
+                    <h4>Our Mission</h4>
+                    <p>To democratize mental health support by providing accessible, affordable, and high-quality
+                        AI-driven psychiatric care to everyone, everywhere.</p>
+                    <p class="mission-tagline">Empowering minds through intelligent, compassionate AI support.</p>
+                </div>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Page 2: Doctor Selection -->
+    <section id="doctor-selection" class="page hidden">
+        <button class="back-btn glass" onclick="showPage('landing-page')"><i class="fa-solid fa-arrow-left"></i>
+            Back</button>
+        <h2 class="page-title">Choose Doctor According to Your Disease</h2>
+        <div class="doctors-grid">
+            <!-- Doctor 1 -->
+            <div class="doctor-card glass"
+                onclick="selectDoctor('Dr. Alex', 'assets/dr_alex.png', 'Anxiety Specialist')">
+                <img src="assets/dr_alex.png" alt="Dr. Alex">
+                <div class="doc-info">
+                    <h3>Dr. Alex</h3>
+                    <div class="stars">★★★★★</div>
+                    <p>Specialization: Anxiety & Stress</p>
+                    <p>Exp: 10 Years</p>
+                </div>
+            </div>
+
+            <!-- Doctor 4 (Reusing Landing Doctor as Dr. Zara) -->
+            <div class="doctor-card glass"
+                onclick="selectDoctor('Dr. Zara', 'assets/landing_doctor.png', 'Child Psychology')">
+                <img src="assets/landing_doctor.png" alt="Dr. Zara">
+                <div class="doc-info">
+                    <h3>Dr. Zara</h3>
+                    <div class="stars">★★★★★</div>
+                    <p>Specialization: Child Psychology</p>
+                    <p>Exp: 12 Years</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Patient Information -->
+    <section id="patient-info" class="page hidden">
+        <button class="back-btn glass" onclick="showPage('doctor-selection')"><i class="fa-solid fa-arrow-left"></i>
+            Back</button>
+        <div class="form-container glass">
+            <div class="selected-doctor-summary">
+                <img id="summary-doc-img" src="" alt="Selected Doctor">
+                <div>
+                    <h3 id="summary-doc-name"></h3>
+                    <p id="summary-doc-spec"></p>
+                </div>
+            </div>
+            <h2>Patient Information</h2>
+            <form id="patient-form" onsubmit="startConsultation(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="p-name" required placeholder="Enter your name">
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label>Age</label>
+                        <input type="number" id="p-age" required placeholder="Age">
+                    </div>
+                    <div class="input-group">
+                        <label>Gender</label>
+                        <select id="p-gender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Disease Description / Symptoms</label>
+                    <textarea id="p-desc" rows="4" required placeholder="Describe how you are feeling..."></textarea>
+                </div>
+
+                <p class="disclaimer">* Disclaimer: AI may make mistakes and does not replace professional medical
+                    advice. Do not use for emergencies.</p>
+
+                <button type="submit" class="main-btn">Start Consultation</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Page 4: Video Consultation -->
+    <section id="video-consultation" class="page hidden">
+        <div class="video-interface-fullscreen glass">
+
+            <!-- Background Layer: Full Screen Doctor -->
+            <div class="doctor-background">
+                <img id="video-doc-img" src="" alt="Doctor Video Feed">
+                <div class="live-tag">● LIVE</div>
+                <div id="session-timer" class="session-timer hidden">
+                    <i class="fa-regular fa-clock"></i> <span id="timer-text">00:00</span>
+                </div>
+            </div>
+
+            <!-- Floating Overlays -->
+
+            <!-- Left: Captions -->
+            <div class="floating-box box-left glass">
+                <div class="box-header"><i class="fa-solid fa-message"></i> Conversation</div>
+                <div id="ai-captions" class="captions-content">
+                    <p class="placeholder-text">Doctor will speak here...</p>
+                </div>
+            </div>
+
+            <!-- Right: Patient -->
+            <div class="floating-box box-right glass">
+                <div class="box-header"><i class="fa-solid fa-user-check"></i> You</div>
+                <div class="patient-video-box glass">
+                    <video id="local-video" autoplay playsinline muted></video>
+                    <canvas id="output_canvas"></canvas>
+                    <div class="patient-label">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Patient</span>
+                    </div>
+                </div>
+                <div class="analytics-box">
+                    <div class="stat-item">
+                        <div class="stat-label">Stability</div>
+                        <div class="stat-track">
+                            <div id="stability-bar" class="stat-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Attention</div>
+                        <div class="stat-track">
+                            <div id="attention-bar" class="stat-fill attention" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Center: Status & Controls -->
+            <div id="ai-status" class="status-floating glass">
+                <i class="fa-solid fa-brain"></i> <span id="ai-status-text">AI Ready</span>
+            </div>
+
+            <div class="controls-floating">
+                <button id="mic-btn" class="ctrl-btn glass" onclick="toggleMic()" title="Mic">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button id="video-btn" class="ctrl-btn glass" onclick="toggleVideo()" title="Video">
+                    <i class="fa-solid fa-video"></i>
+                </button>
+                <button id="ai-btn" class="ctrl-btn glass" onclick="toggleAI()" title="AI Voice">
+                    <i class="fa-solid fa-robot"></i>
+                </button>
+                <button class="ctrl-btn btn-end" onclick="endCall()" title="End Call">
+                    <i class="fa-solid fa-phone-slash"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Prescription Modal (Hidden initially) -->
+        <!-- Prescription Modal -->
+        <div id="prescription-modal" class="modal-overlay hidden">
+            <!-- Prescription Wrapper for Capture -->
+            <div id="prescription-paper" class="prescription-paper">
+
+                <!-- Header -->
+                <div class="presc-header">
+                    <div class="doc-meta"><span id="presc-doc-name">Dr. AI Psychiatrist</span> <span class="ai-tag">(AI
+                            Version)</span></div>
+                    <div class="presc-title">ARTIFICIAL PRESCRIPTION</div>
+                    <div class="date-meta" id="presc-date">Date: --/--/----</div>
+                </div>
+
+                <!-- Patient Info -->
+                <div class="presc-patient-info">
+                    <span id="presc-patient-name">Patient Name</span> |
+                    <span id="presc-patient-age">Age</span> |
+                    <span id="presc-patient-sex">Sex</span>
+                </div>
+
+                <hr class="presc-divider">
+
+                <!-- Main Content -->
+                <div class="presc-body">
+
+                    <!-- 1. Diagnosis -->
+                    <div class="presc-section">
+                        <h3>1️⃣ Diagnosis</h3>
+                        <div class="presc-content-box">
+                            <p class="diagnosis-reason" id="presc-diagnosis-cond" style="white-space: pre-wrap;">
+                                Diagnostic details will appear here.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Suggestion & Motivation -->
+                    <div class="presc-section">
+                        <h3>2️⃣ Suggestion</h3>
+                        <div class="presc-content-box">
+                            <p class="diagnosis-reason" id="presc-suggestion"
+                                style="white-space: pre-wrap; margin-bottom: 10px;">Suggestions...</p>
+                            <p class="diagnosis-reason" id="presc-motivation"
+                                style="white-space: pre-wrap; margin-top: 5px;">Motivation...</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Mental Health Tips -->
+                    <div class="presc-section">
+                        <h3>3️⃣ Mental Health Safe Tips</h3>
+                        <div class="presc-content-box">
+                            <p class="diagnosis-reason" id="presc-tips" style="white-space: pre-wrap;">Tips...</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer -->
+                <div class="presc-footer">
+                    <p>⚠ Disclaimer: This is an AI-generated suggestion for mental wellness. It is NOT a medical
+                        mandate. Please consult a human professional for serious conditions.</p>
+                </div>
+
+            </div>
+
+            <!-- Modal Controls (Not Captured) -->
+            <div class="modal-controls">
+                <button class="main-btn" onclick="downloadPrescription()">Download PDF/JPG</button>
+                <button class="back-btn" onclick="closePrescription()">Close</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
